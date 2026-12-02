@@ -1,0 +1,1639 @@
+
+/* ==========================================
+   01. PALETA DE COLORES
+========================================== */
+
+:root {
+
+    --negro: #080808;
+    --dorado: #D4AF37;
+    --champagne: #F5D780;
+    --marfil: #F9F5E9;
+    --suave: #D1C8B6;
+
+    --serif: Georgia, "Times New Roman", serif;
+
+    --fondo:
+
+        radial-gradient(
+            ellipse at 50% 0%,
+            #302619 0%,
+            transparent 55%
+        ),
+
+        radial-gradient(
+            ellipse at 100% 100%,
+            #A6192614,
+            transparent 50%
+        ),
+
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='580' height='760' viewBox='0 0 580 760'%3E%3Cg fill='none' stroke='%23b29a66' stroke-width='1' opacity='.24'%3E%3Cpath d='M-20 0L54 42 83 119 162 156 141 210 235 291 204 363 283 428 274 510 370 580 351 639 461 760M83 119L158 92 212 17M162 156L235 147 305 200 414 141 580 188M580 0L489 65 414 141 440 245 377 335 428 418 389 489 370 580 580 720M0 484L87 444 204 363M0 702L95 640 160 651 274 510M283 428L389 489 505 452 580 480'/%3E%3C/g%3E%3C/svg%3E");
+
+}
+
+/* ==========================================
+   02. CONFIGURACIÓN GENERAL
+========================================== */
+
+*,
+*::before,
+*::after {
+
+    box-sizing: border-box;
+
+}
+
+html {
+
+    -webkit-text-size-adjust: 100%;
+
+}
+
+/* Bloquear el desplazamiento del contenido
+   mientras está activa la portada. */
+
+html.intro-activa {
+
+    overflow: hidden;
+
+}
+
+body {
+
+    margin: 0;
+
+    min-height: 100vh;
+
+    background: var(--fondo), var(--negro);
+
+    color: var(--marfil);
+
+    font: 16px/1.65 Arial, Helvetica, sans-serif;
+
+    text-align: center;
+
+    overflow-wrap: break-word;
+
+}
+
+[hidden] {
+
+    display: none !important;
+
+}
+
+button {
+
+    font: inherit;
+
+    cursor: pointer;
+
+    -webkit-tap-highlight-color: transparent;
+
+}
+
+button:focus-visible {
+
+    outline: 2px solid var(--champagne);
+
+    outline-offset: 5px;
+
+}
+
+button:disabled {
+
+    cursor: default;
+
+}
+
+.iconos {
+
+    position: absolute;
+
+    width: 0;
+    height: 0;
+
+    overflow: hidden;
+
+}
+
+/* ==========================================
+   03. TIPOGRAFÍA Y DECORACIÓN
+========================================== */
+
+.etiqueta {
+
+    color: var(--champagne);
+
+    font-size: 0.72rem;
+
+    letter-spacing: 0.19em;
+
+    text-transform: uppercase;
+
+}
+
+.titulo {
+
+    font: 400 clamp(2rem, 7vw, 3.6rem)/1.08 var(--serif);
+
+    margin: 12px 0;
+
+}
+
+.anio {
+
+    display: block;
+
+    font-size: clamp(4.4rem, 21vw, 9rem);
+
+    letter-spacing: -0.04em;
+
+}
+
+.dorado {
+
+    color: var(--champagne);
+
+}
+
+/* Dorado metálico con compatibilidad alternativa. */
+
+@supports ((background-clip: text) or (-webkit-background-clip: text)) {
+
+    .dorado {
+
+        background: linear-gradient(
+
+            115deg,
+
+            #AE8135,
+
+            #F5D780,
+
+            #FFF1BE,
+
+            #D4AF37,
+
+            #AE8135
+
+        );
+
+        background-size: 220% 100%;
+
+        background-clip: text;
+
+        -webkit-background-clip: text;
+
+        -webkit-text-fill-color: transparent;
+
+        animation: brillo 8s linear infinite;
+
+    }
+
+}
+
+.grado {
+
+    color: var(--champagne);
+
+    font: 400 clamp(1.6rem, 6vw, 2.8rem)/1.2 var(--serif);
+
+    letter-spacing: 0.12em;
+
+    margin: 12px 0;
+
+}
+
+.caligrafia {
+
+    color: var(--champagne);
+
+    font: italic 400 clamp(1.5rem, 5.5vw, 2.25rem)/1.3 var(--serif);
+
+    margin: 16px 0;
+
+}
+
+.subtitulo,
+.frase {
+
+    color: var(--suave);
+
+}
+
+.frase {
+
+    font: italic 1.05rem/1.6 var(--serif);
+
+}
+
+/* ==========================================
+   04. SEPARADORES DECORATIVOS
+========================================== */
+
+.separador {
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    gap: 15px;
+
+    color: var(--dorado);
+
+    margin: 28px auto;
+
+}
+
+.separador::before,
+.separador::after {
+
+    content: "";
+
+    width: min(100px, 25%);
+
+    height: 1px;
+
+    background: linear-gradient(
+
+        90deg,
+
+        transparent,
+
+        var(--dorado)
+
+    );
+
+}
+
+.separador::after {
+
+    transform: rotate(180deg);
+
+}
+
+/* ==========================================
+   05. PORTADA INDEPENDIENTE
+========================================== */
+
+/* CORRECCIÓN:
+   La portada es una capa independiente.
+   Así, mostrar la invitación principal no
+   modifica la posición del sobre. */
+
+.portada {
+
+    position: fixed;
+
+    inset: 0;
+
+    z-index: 20;
+
+    display: grid;
+
+    overflow-y: auto;
+
+    overscroll-behavior: contain;
+
+    padding:
+        max(24px, env(safe-area-inset-top))
+        20px
+        max(24px, env(safe-area-inset-bottom));
+
+    background: var(--fondo), var(--negro);
+
+}
+
+.portada-contenido {
+
+    width: min(100%, 460px);
+
+    margin: auto;
+
+    animation: aparecer 0.7s ease both;
+
+}
+
+.portada .anio {
+
+    font-size: clamp(4.3rem, 19vw, 7.2rem);
+
+}
+
+.portada .grado {
+
+    font-size: clamp(1.4rem, 5vw, 2rem);
+
+}
+
+.portada .frase {
+
+    margin: 12px auto 22px;
+
+    max-width: 320px;
+
+}
+
+.indicacion {
+
+    color: var(--suave);
+
+    font-size: 0.76rem;
+
+    margin: 12px 0 0;
+
+}
+
+.portada.salida {
+
+    pointer-events: none;
+
+    animation: salida 0.5s ease both;
+
+}
+
+/* ==========================================
+   06. ESCENARIO DEL SOBRE
+========================================== */
+
+/* CORRECCIÓN:
+   Reservamos espacio para la elevación
+   de la carta antes de iniciar la animación. */
+
+.escena {
+
+    position: relative;
+
+    display: block;
+
+    width: min(100%, 340px);
+
+    aspect-ratio: 1.2;
+
+    margin: 12px auto 16px;
+
+    padding: 0;
+
+    border: 0;
+
+    background: transparent;
+
+    overflow: visible;
+
+    touch-action: manipulation;
+
+}
+
+.sobre {
+
+    position: absolute;
+
+    inset: auto 0 0;
+
+    height: 58%;
+
+    isolation: isolate;
+
+    display: block;
+
+    filter: drop-shadow(0 12px 12px #0008);
+
+}
+
+.sobre > span {
+
+    position: absolute;
+
+    display: block;
+
+}
+
+/* ==========================================
+   07. FONDO DEL SOBRE
+========================================== */
+
+.sobre-fondo {
+
+    inset: 0;
+
+    z-index: 1;
+
+    border: 1px solid #B79750;
+
+    border-radius: 5px;
+
+    background: #262016;
+
+}
+
+/* ==========================================
+   08. SOLAPA POSTERIOR ABIERTA
+========================================== */
+
+/* Esta superficie permanece detrás de la carta. */
+
+.solapa-abierta {
+
+    inset: auto 0 100%;
+
+    height: 63%;
+
+    z-index: 0;
+
+    clip-path: polygon(
+
+        50% 0,
+
+        100% 100%,
+
+        0 100%
+
+    );
+
+    background: linear-gradient(
+
+        145deg,
+
+        #B79750,
+
+        #3B3020 2%,
+
+        #201C16 75%,
+
+        #B79750
+
+    );
+
+    transform: scaleY(0);
+
+    transform-origin: bottom center;
+
+}
+
+/* ==========================================
+   09. TARJETA INTERIOR
+========================================== */
+
+.carta {
+
+    top: 7%;
+
+    left: 8%;
+
+    width: 84%;
+
+    height: 86%;
+
+    z-index: 2;
+
+    display: flex !important;
+
+    flex-direction: column;
+
+    justify-content: center;
+
+    align-items: center;
+
+    gap: 2px;
+
+    border: 2px solid #B58C47;
+
+    border-radius: 4px;
+
+    background: linear-gradient(
+
+        145deg,
+
+        #FFF0C7,
+
+        #DFC487
+
+    );
+
+    color: #493515;
+
+    box-shadow: 0 3px 12px #0005;
+
+    transform: translateY(0);
+
+}
+
+.carta .caligrafia {
+
+    color: inherit;
+
+    font-size: clamp(0.9rem, 4vw, 1.3rem);
+
+    margin: 0;
+
+}
+
+.carta strong {
+
+    font: 400 clamp(1.45rem, 6vw, 2.3rem)/1.1 var(--serif);
+
+}
+
+.carta .estrella {
+
+    font-size: 1.1rem;
+
+}
+
+/* ==========================================
+   10. FRENTE DEL SOBRE
+========================================== */
+
+.sobre-frente {
+
+    inset: 0;
+
+    z-index: 3;
+
+    border-radius: 5px;
+
+    clip-path: polygon(
+
+        0 0,
+
+        50% 62%,
+
+        100% 0,
+
+        100% 100%,
+
+        0 100%
+
+    );
+
+    background:
+
+        linear-gradient(
+
+            34deg,
+
+            transparent 49.5%,
+
+            #AB884B 50%,
+
+            transparent 50.5%
+
+        ) bottom left / 50% 62% no-repeat,
+
+        linear-gradient(
+
+            -34deg,
+
+            transparent 49.5%,
+
+            #AB884B 50%,
+
+            transparent 50.5%
+
+        ) bottom right / 50% 62% no-repeat,
+
+        linear-gradient(
+
+            145deg,
+
+            #302A20,
+
+            #111111 65%,
+
+            #272016
+
+        );
+
+    border: 1px solid #B79750;
+
+}
+
+/* ==========================================
+   11. SOLAPA FRONTAL CERRADA
+========================================== */
+
+.solapa-cerrada {
+
+    inset: 0 0 auto;
+
+    height: 64%;
+
+    z-index: 4;
+
+    clip-path: polygon(
+
+        0 0,
+
+        100% 0,
+
+        50% 100%
+
+    );
+
+    background: linear-gradient(
+
+        150deg,
+
+        #48402F,
+
+        #1E1A15 80%,
+
+        #BA9750
+
+    );
+
+    transform-origin: top center;
+
+}
+
+/* ==========================================
+   12. SELLO DORADO
+========================================== */
+
+.sello {
+
+    top: 62%;
+
+    left: 50%;
+
+    z-index: 5;
+
+    width: 21%;
+
+    aspect-ratio: 1;
+
+    display: grid !important;
+
+    place-items: center;
+
+    transform: translate(-50%, -50%);
+
+    border: 2px solid #F5D780;
+
+    border-radius: 50%;
+
+    background: radial-gradient(
+
+        circle at 30% 25%,
+
+        #FFF0BA,
+
+        #D4AF37 45%,
+
+        #95661F
+
+    );
+
+    color: #49310D;
+
+    font: 400 clamp(0.75rem, 3.8vw, 1.05rem) var(--serif);
+
+    box-shadow:
+
+        inset 0 0 0 4px #916C354D,
+
+        0 4px 10px #0009;
+
+    animation: pulso 3s ease-in-out infinite;
+
+}
+
+/* ==========================================
+   13. SECUENCIA DE APERTURA CORREGIDA
+========================================== */
+
+/* Primero desaparece el sello. */
+
+.sobre.abriendo .sello {
+
+    animation: retirar-sello 0.35s ease both;
+
+}
+
+/* La solapa frontal se contrae. */
+
+.sobre.abriendo .solapa-cerrada {
+
+    animation:
+
+        cerrar-perspectiva
+
+        0.42s
+
+        0.12s
+
+        ease-in
+
+        both;
+
+}
+
+/* Aparece la solapa por detrás. */
+
+.sobre.abriendo .solapa-abierta {
+
+    animation:
+
+        abrir-perspectiva
+
+        0.42s
+
+        0.54s
+
+        ease-out
+
+        both;
+
+}
+
+/* Finalmente, la tarjeta asciende. */
+
+.sobre.abriendo .carta {
+
+    animation:
+
+        elevar-carta
+
+        0.75s
+
+        0.92s
+
+        cubic-bezier(0.2, 0.7, 0.2, 1)
+
+        both;
+
+}
+
+/* ==========================================
+   14. BOTÓN DORADO INTERACTIVO
+========================================== */
+
+.boton-dorado {
+
+    position: relative;
+
+    overflow: hidden;
+
+    isolation: isolate;
+
+    width: min(100%, 300px);
+
+    min-height: 54px;
+
+    padding: 12px 18px;
+
+    border: 1px solid var(--champagne);
+
+    border-radius: 5px;
+
+    background: linear-gradient(
+
+        120deg,
+
+        #B08435,
+
+        #F5D780,
+
+        #D4AF37
+
+    );
+
+    color: #151008;
+
+    font-weight: 700;
+
+    box-shadow: 0 5px 25px #D4AF3730;
+
+    transition: transform 0.2s ease;
+
+}
+
+.boton-dorado::before {
+
+    content: "";
+
+    position: absolute;
+
+    inset: 0 auto 0 -70%;
+
+    width: 55%;
+
+    background: linear-gradient(
+
+        90deg,
+
+        transparent,
+
+        #FFF8,
+
+        transparent
+
+    );
+
+    transform: skewX(-20deg);
+
+    animation: reflejo 4s ease infinite;
+
+    z-index: -1;
+
+}
+
+.boton-dorado:active:not(:disabled) {
+
+    transform: scale(0.97);
+
+}
+
+.boton-dorado:disabled {
+
+    opacity: 0.8;
+
+}
+
+/* ==========================================
+   15. CONTENEDOR PRINCIPAL
+========================================== */
+
+.invitacion {
+
+    position: relative;
+
+    isolation: isolate;
+
+    width: min(calc(100% - 24px), 720px);
+
+    margin: 28px auto;
+
+    padding:
+
+        clamp(36px, 8vw, 74px)
+
+        clamp(20px, 6vw, 58px);
+
+    border: 1px solid #B7975070;
+
+    background: linear-gradient(
+
+        145deg,
+
+        #15130FE8,
+
+        #080808E8 55%,
+
+        #17130DEE
+
+    );
+
+    box-shadow: 0 15px 55px #0008;
+
+}
+
+.invitacion:focus {
+
+    outline: none;
+
+}
+
+/* ==========================================
+   16. MARCO DECORATIVO
+========================================== */
+
+.marco {
+
+    position: absolute;
+
+    inset: 8px;
+
+    border: 1px solid #D4AF3738;
+
+    pointer-events: none;
+
+    z-index: -1;
+
+}
+
+.marco::before,
+.marco::after {
+
+    content: "";
+
+    position: absolute;
+
+    width: 44px;
+
+    height: 44px;
+
+    border: solid var(--dorado);
+
+}
+
+.marco::before {
+
+    top: 0;
+
+    left: 0;
+
+    border-width: 2px 0 0 2px;
+
+    border-top-left-radius: 16px;
+
+}
+
+.marco::after {
+
+    bottom: 0;
+
+    right: 0;
+
+    border-width: 0 2px 2px 0;
+
+    border-bottom-right-radius: 16px;
+
+}
+
+/* ==========================================
+   17. ENCABEZADO INSTITUCIONAL
+========================================== */
+
+.institucion {
+
+    font: 400 clamp(1.4rem, 5vw, 2.2rem)/1.25 var(--serif);
+
+    margin: 12px 0;
+
+}
+
+.birrete {
+
+    display: block;
+
+    width: 100px;
+
+    height: 80px;
+
+    margin: 26px auto 0;
+
+    fill: none;
+
+    stroke: var(--dorado);
+
+    stroke-width: 1.6;
+
+    stroke-linejoin: round;
+
+    stroke-linecap: round;
+
+    animation: flotar 4s ease-in-out infinite;
+
+}
+
+/* ==========================================
+   18. MENSAJE DE INVITACIÓN
+========================================== */
+
+.mensaje {
+
+    max-width: 470px;
+
+    margin: 30px auto 42px;
+
+    color: var(--suave);
+
+    line-height: 1.85;
+
+}
+
+/* ==========================================
+   19. INFORMACIÓN DEL EVENTO
+========================================== */
+
+.informacion {
+
+    padding: 12px 0 20px;
+
+}
+
+.detalle {
+
+    padding: 18px 0;
+
+}
+
+.detalle h3 {
+
+    max-width: 420px;
+
+    margin: 12px auto;
+
+    font: 400 clamp(1.55rem, 6vw, 2.2rem)/1.3 var(--serif);
+
+}
+
+.circulo {
+
+    display: grid;
+
+    place-items: center;
+
+    width: 68px;
+
+    height: 68px;
+
+    margin: 0 auto 14px;
+
+    border: 1px solid #D4AF3755;
+
+    border-radius: 50%;
+
+    background: radial-gradient(
+
+        circle,
+
+        #D4AF3715,
+
+        transparent
+
+    );
+
+}
+
+.icono {
+
+    width: 40px;
+
+    height: 40px;
+
+    fill: none;
+
+    stroke: var(--champagne);
+
+    stroke-width: 1.5;
+
+    stroke-linecap: round;
+
+    stroke-linejoin: round;
+
+}
+
+.numero-fecha {
+
+    display: block;
+
+    font: 400 clamp(4.4rem, 18vw, 7rem)/1 var(--serif);
+
+}
+
+/* ==========================================
+   20. CUENTA REGRESIVA
+========================================== */
+
+.cuenta {
+
+    padding: 12px 0 24px;
+
+}
+
+.contador {
+
+    display: grid;
+
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+
+    gap: 8px;
+
+    margin: 26px auto;
+
+}
+
+.contador > div {
+
+    min-width: 0;
+
+    padding: 16px 3px;
+
+    border: 1px solid #D4AF3745;
+
+    border-radius: 5px;
+
+    background: linear-gradient(
+
+        145deg,
+
+        #211B12,
+
+        #111111
+
+    );
+
+}
+
+.contador strong {
+
+    display: block;
+
+    font: 400 clamp(1.35rem, 5.5vw, 2.6rem)/1.2 var(--serif);
+
+    color: var(--champagne);
+
+    font-variant-numeric: tabular-nums;
+
+}
+
+.contador span {
+
+    display: block;
+
+    margin-top: 8px;
+
+    color: var(--suave);
+
+    font-size: clamp(0.5rem, 2.4vw, 0.7rem);
+
+    text-transform: uppercase;
+
+}
+
+/* ==========================================
+   21. DESPEDIDA
+========================================== */
+
+.despedida {
+
+    padding: 12px 0;
+
+    color: var(--suave);
+
+}
+
+.despedida .caligrafia {
+
+    font-size: clamp(2rem, 8vw, 3.25rem);
+
+}
+
+/* ==========================================
+   22. BOTÓN VOLVER ARRIBA
+========================================== */
+
+.volver-arriba {
+
+    position: fixed;
+
+    z-index: 12;
+
+    right: 14px;
+
+    bottom: max(14px, env(safe-area-inset-bottom));
+
+    width: 46px;
+
+    height: 46px;
+
+    border: 1px solid var(--dorado);
+
+    border-radius: 50%;
+
+    color: var(--champagne);
+
+    background: #15130FF5;
+
+    font-size: 1.4rem;
+
+}
+
+/* ==========================================
+   23. PARTÍCULAS DORADAS
+========================================== */
+
+#particulas {
+
+    position: fixed;
+
+    inset: 0;
+
+    z-index: 25;
+
+    overflow: hidden;
+
+    pointer-events: none;
+
+}
+
+.particula {
+
+    position: absolute;
+
+    left: var(--x);
+
+    bottom: -10px;
+
+    width: var(--tam);
+
+    height: var(--tam);
+
+    border-radius: 50%;
+
+    background: var(--champagne);
+
+    box-shadow: 0 0 6px var(--dorado);
+
+    animation:
+
+        particula
+
+        var(--dur)
+
+        var(--delay)
+
+        linear
+
+        infinite;
+
+    opacity: 0;
+
+}
+
+/* DESTELLOS DURANTE LA APERTURA */
+
+.destello {
+
+    position: absolute;
+
+    left: var(--x);
+
+    top: var(--y);
+
+    width: 4px;
+
+    height: 4px;
+
+    border-radius: 50%;
+
+    background: var(--champagne);
+
+    animation: estallar 0.8s ease-out both;
+
+}
+
+/* ==========================================
+   24. ANIMACIONES DURANTE EL SCROLL
+========================================== */
+
+.animaciones .revelar:not(.visible) {
+
+    opacity: 0;
+
+    transform: translateY(22px);
+
+}
+
+.animaciones .revelar {
+
+    transition:
+
+        opacity 0.65s ease,
+
+        transform 0.65s ease;
+
+}
+
+/* Pausar efectos decorativos cuando la
+   pestaña no se encuentra visible. */
+
+html.pausada .particula,
+html.pausada .dorado,
+html.pausada .birrete,
+html.pausada .sello:not(.sobre.abriendo .sello),
+html.pausada .boton-dorado::before {
+
+    animation-play-state: paused;
+
+}
+
+/* ==========================================
+   25. KEYFRAMES
+========================================== */
+
+@keyframes brillo {
+
+    to {
+
+        background-position: 220% center;
+
+    }
+
+}
+
+@keyframes aparecer {
+
+    from {
+
+        opacity: 0;
+
+        transform: translateY(12px);
+
+    }
+
+    to {
+
+        opacity: 1;
+
+        transform: none;
+
+    }
+
+}
+
+@keyframes salida {
+
+    to {
+
+        opacity: 0;
+
+    }
+
+}
+
+@keyframes pulso {
+
+    50% {
+
+        box-shadow:
+
+            inset 0 0 0 4px #916C354D,
+
+            0 0 22px #D4AF3766;
+
+    }
+
+}
+
+@keyframes retirar-sello {
+
+    to {
+
+        opacity: 0;
+
+        transform:
+
+            translate(-50%, -50%)
+
+            scale(1.3);
+
+    }
+
+}
+
+@keyframes cerrar-perspectiva {
+
+    to {
+
+        transform: scaleY(0);
+
+    }
+
+}
+
+@keyframes abrir-perspectiva {
+
+    to {
+
+        transform: scaleY(1);
+
+    }
+
+}
+
+/* La distancia es proporcional a la carta,
+   no depende de una altura fija en píxeles. */
+
+@keyframes elevar-carta {
+
+    to {
+
+        transform: translateY(-76%);
+
+    }
+
+}
+
+@keyframes reflejo {
+
+    0%, 45% {
+
+        transform: translateX(0) skewX(-20deg);
+
+    }
+
+    85%, 100% {
+
+        transform: translateX(340%) skewX(-20deg);
+
+    }
+
+}
+
+@keyframes flotar {
+
+    50% {
+
+        transform: translateY(-5px);
+
+    }
+
+}
+
+@keyframes particula {
+
+    0% {
+
+        opacity: 0;
+
+        transform: translate3d(0, 0, 0);
+
+    }
+
+    15%, 75% {
+
+        opacity: 0.55;
+
+    }
+
+    100% {
+
+        opacity: 0;
+
+        transform: translate3d(
+
+            var(--dx),
+
+            -115vh,
+
+            0
+
+        );
+
+    }
+
+}
+
+@keyframes estallar {
+
+    to {
+
+        opacity: 0;
+
+        transform:
+
+            translate3d(var(--dx), var(--dy), 0)
+
+            scale(0.2);
+
+    }
+
+}
+
+/* ==========================================
+   26. RESPONSIVE PARA CELULARES
+========================================== */
+
+@media (max-width: 480px) {
+
+    .portada {
+
+        padding-inline: 16px;
+
+    }
+
+    .escena {
+
+        width: min(90%, 300px);
+
+        margin-block: 5px 10px;
+
+    }
+
+    .invitacion {
+
+        width: calc(100% - 16px);
+
+        margin: 8px auto;
+
+        padding: 38px 20px;
+
+    }
+
+    .contador {
+
+        gap: 5px;
+
+    }
+
+    .contador > div {
+
+        padding: 13px 2px;
+
+    }
+
+    .etiqueta {
+
+        letter-spacing: 0.13em;
+
+    }
+
+    .marco {
+
+        inset: 5px;
+
+    }
+
+}
+
+/* CELULARES CON PANTALLAS PEQUEÑAS */
+
+@media (max-width: 360px) {
+
+    .invitacion {
+
+        padding-inline: 15px;
+
+    }
+
+    .escena {
+
+        width: min(87%, 255px);
+
+    }
+
+}
+
+/* PANTALLAS DE POCA ALTURA */
+
+@media (max-height: 700px) {
+
+    .portada .anio {
+
+        font-size: clamp(3.5rem, 16vw, 5.7rem);
+
+    }
+
+    .escena {
+
+        width: min(86%, 270px);
+
+    }
+
+    .portada .frase {
+
+        margin-block: 8px 14px;
+
+    }
+
+}
+
+/* EFECTOS PARA DISPOSITIVOS CON MOUSE */
+
+@media (hover: hover) {
+
+    .boton-dorado:hover:not(:disabled) {
+
+        transform: translateY(-2px);
+
+    }
+
+}
+
+/* ==========================================
+   27. ACCESIBILIDAD
+========================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+
+        animation: none !important;
+
+        transition: none !important;
+
+    }
+
+    .animaciones .revelar:not(.visible) {
+
+        opacity: 1;
+
+        transform: none;
+
+    }
+
+    #particulas {
+
+        display: none;
+
+    }
+
+}
