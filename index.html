@@ -1,14 +1,13 @@
 
 <!DOCTYPE html>
 <html lang="es">
-
 <head>
     <meta charset="UTF-8">
-
     <meta name="viewport"
           content="width=device-width, initial-scale=1, viewport-fit=cover">
-
     <meta name="theme-color" content="#080808">
+    <meta name="description"
+          content="Invitación a la celebración de la Promoción 2026, 6.º C, de la I. E. Emblemática María Parado de Bellido.">
 
     <title>Invitación | Promoción 2026 — 6.º C</title>
 
@@ -19,7 +18,6 @@
 <body>
 
     <!-- MÚSICA DE FONDO -->
-
     <audio id="musica-fondo"
            src="musica.mp3"
            preload="none"
@@ -27,11 +25,9 @@
     </audio>
 
     <!-- PARTÍCULAS DORADAS -->
-
     <div id="particulas" aria-hidden="true"></div>
 
     <!-- ICONOS SVG -->
-
     <svg class="iconos"
          xmlns="http://www.w3.org/2000/svg"
          aria-hidden="true">
@@ -54,12 +50,6 @@
             <path d="M40 20C40 31 24 44 24 44
                      S8 31 8 20A16 16 0 1 1 40 20Z"/>
             <circle cx="24" cy="20" r="7"/>
-        </symbol>
-
-        <symbol id="i-birrete" viewBox="0 0 100 80">
-            <path d="M5 25L50 5L95 25L50 46Z
-                     M23 38V58Q50 78 77 58V38
-                     M89 29V59L85 68H93L89 59"/>
         </symbol>
 
         <symbol id="i-musica" viewBox="0 0 24 24">
@@ -86,48 +76,35 @@
 
         <div class="portada-contenido">
 
-            <p class="etiqueta">
-                Una invitación especial
-            </p>
+            <p class="etiqueta">Una invitación especial</p>
 
             <h1 class="titulo">
                 Promoción
                 <span class="anio dorado" data-anio>2026</span>
             </h1>
 
-            <p class="grado" data-grado>
-                6.º «C»
-            </p>
+            <p class="grado" data-grado>6.º «C»</p>
 
             <!-- SOBRE ANIMADO -->
-
             <button id="tocar-sobre"
                     class="escena"
                     type="button"
                     aria-label="Abrir el sobre">
 
-                <span id="sobre"
-                      class="sobre"
-                      aria-hidden="true">
+                <span id="sobre" class="sobre" aria-hidden="true">
 
                     <span class="sobre-fondo"></span>
-
                     <span class="solapa-abierta"></span>
 
                     <span id="carta" class="carta">
-
                         <span class="estrella">✦</span>
-
                         <span class="caligrafia">
                             Estás invitado
                         </span>
-
                         <strong data-anio>2026</strong>
-
                     </span>
 
                     <span class="sobre-frente"></span>
-
                     <span class="solapa-cerrada"></span>
 
                     <span id="sello" class="sello">
@@ -135,31 +112,26 @@
                     </span>
 
                 </span>
-
             </button>
 
             <p class="frase">
-                Los mejores momentos merecen ser compartidos.
+                Los mejores momentos de la vida merecen
+                ser compartidos con quienes más queremos.
             </p>
 
             <button id="abrir-invitacion"
                     class="boton-dorado"
                     type="button">
-
                 Abrir invitación ✦
-
             </button>
 
             <p id="estado-apertura"
                class="indicacion"
                role="status">
-
                 Toca el sobre o el botón
-
             </p>
 
         </div>
-
     </section>
 
     <!-- ======================================
@@ -176,6 +148,28 @@
 
         <header class="revelar encabezado">
 
+            <!-- ESCUDO OFICIAL -->
+
+            <div class="contenedor-logo">
+
+                <div class="halo-logo"
+                     aria-hidden="true"></div>
+
+                <span class="destello-logo destello-logo-1"
+                      aria-hidden="true">✦</span>
+
+                <span class="destello-logo destello-logo-2"
+                      aria-hidden="true">✦</span>
+
+                <img src="logo.webp"
+                     class="logo-institucional"
+                     alt="Escudo de la I. E. Emblemática María Parado de Bellido, Cerro de Pasco"
+                     width="374"
+                     height="534"
+                     decoding="async">
+
+            </div>
+
             <p class="etiqueta">
                 Institución Educativa Emblemática
             </p>
@@ -184,26 +178,16 @@
                 María Parado de Bellido
             </h2>
 
-            <p class="etiqueta">
-                Cerro de Pasco
-            </p>
+            <p class="etiqueta">Cerro de Pasco</p>
 
-            <!-- ESCUDO INSTITUCIONAL PENDIENTE -->
-
-            <svg class="birrete" aria-hidden="true">
-                <use href="#i-birrete"/>
-            </svg>
-
-            <div class="separador" aria-hidden="true">
-                ✦
-            </div>
+            <div class="separador" aria-hidden="true">✦</div>
 
             <p class="caligrafia">
-                Tenemos el honor de invitarte
+                Tenemos el honor de invitarlos
             </p>
 
             <p class="subtitulo">
-                A celebrar nuestra promoción
+                A compartir una celebración inolvidable
             </p>
 
             <h1 class="titulo">
@@ -211,55 +195,36 @@
                 <span class="anio dorado" data-anio>2026</span>
             </h1>
 
-            <h2 class="grado" data-grado>
-                6.º «C»
-            </h2>
-
-            <h2 id="nombre-promocion"
-                class="caligrafia"
-                hidden>
-            </h2>
+            <h2 class="grado" data-grado>6.º «C»</h2>
 
         </header>
 
         <!-- ======================================
-             NUEVA FOTOGRAFÍA DE LA PROMOCIÓN
+             FOTOGRAFÍA DE LA PROMOCIÓN
         ======================================= -->
 
         <section class="seccion-fotografia revelar"
                  aria-label="Fotografía de la promoción">
 
-            <div class="separador" aria-hidden="true">
-                ✦
-            </div>
+            <div class="separador" aria-hidden="true">✦</div>
 
-            <p class="etiqueta">
-                Nuestra generación
-            </p>
+            <p class="etiqueta">Nuestra generación</p>
 
             <figure class="fotografia-promocion">
 
                 <div class="marco-fotografia">
 
-                    <!-- Esquinas decorativas -->
-
                     <span class="esquina-foto esquina-foto-1"
-                          aria-hidden="true">
-                    </span>
+                          aria-hidden="true"></span>
 
                     <span class="esquina-foto esquina-foto-2"
-                          aria-hidden="true">
-                    </span>
+                          aria-hidden="true"></span>
 
                     <span class="esquina-foto esquina-foto-3"
-                          aria-hidden="true">
-                    </span>
+                          aria-hidden="true"></span>
 
                     <span class="esquina-foto esquina-foto-4"
-                          aria-hidden="true">
-                    </span>
-
-                    <!-- Fotografía original -->
+                          aria-hidden="true"></span>
 
                     <img src="promocion.webp"
                          alt="Fotografía grupal de la Promoción 2026, sexto grado C, de la institución María Parado de Bellido."
@@ -283,28 +248,54 @@
                     </p>
 
                 </figcaption>
-
             </figure>
-
         </section>
 
-        <!-- MENSAJE DE INVITACIÓN -->
+        <!-- ======================================
+             MENSAJE PARA FAMILIARES Y AMIGOS
+        ======================================= -->
 
-        <section class="mensaje revelar">
+        <section class="mensaje revelar"
+                 aria-labelledby="titulo-mensaje">
 
-            <div class="separador" aria-hidden="true">
-                ❖
-            </div>
+            <div class="separador" aria-hidden="true">❖</div>
+
+            <p class="etiqueta">Una alegría compartida</p>
+
+            <h2 id="titulo-mensaje" class="caligrafia">
+                Queridos familiares y amigos
+            </h2>
 
             <p>
-                Hoy culminamos una hermosa etapa llena de
-                aprendizajes, amistades y momentos inolvidables.
+                Cada sueño alcanzado lleva consigo el amor,
+                el apoyo y la compañía de quienes estuvieron
+                a nuestro lado.
             </p>
 
             <p>
-                Queremos compartir contigo la alegría de alcanzar
-                una nueva meta y comenzar una historia llena de sueños.
+                Hoy cerramos una hermosa etapa de nuestras
+                vidas y queremos compartir con ustedes
+                la alegría de este gran logro.
             </p>
+
+            <p>
+                Con mucha emoción, los invitamos a celebrar
+                nuestra promoción y ser parte de un momento
+                lleno de felicidad, gratitud y nuevos sueños.
+            </p>
+
+            <blockquote class="dedicatoria">
+                <span class="comilla" aria-hidden="true">“</span>
+
+                <p>
+                    Su presencia será el mejor regalo
+                    en esta fecha que guardaremos
+                    para siempre en nuestros corazones.
+                </p>
+
+                <span class="adorno-dedicatoria"
+                      aria-hidden="true">✦</span>
+            </blockquote>
 
         </section>
 
@@ -317,9 +308,7 @@
 
             <h2 id="titulo-detalles"
                 class="caligrafia revelar">
-
                 Detalles del evento
-
             </h2>
 
             <!-- FECHA -->
@@ -327,27 +316,20 @@
             <article class="detalle revelar">
 
                 <div class="circulo">
-
                     <svg class="icono" aria-hidden="true">
                         <use href="#i-calendario"/>
                     </svg>
-
                 </div>
 
-                <p id="dia-semana" class="etiqueta">
-                    Sábado
-                </p>
+                <p id="dia-semana" class="etiqueta">Sábado</p>
 
-                <strong id="dia"
-                        class="numero-fecha dorado">
+                <strong id="dia" class="numero-fecha dorado">
                     19
                 </strong>
 
                 <h3 id="mes">Diciembre</h3>
 
-                <p id="anio-evento" class="etiqueta">
-                    2026
-                </p>
+                <p id="anio-evento" class="etiqueta">2026</p>
 
             </article>
 
@@ -359,15 +341,12 @@
             <article class="detalle revelar">
 
                 <div class="circulo">
-
                     <svg class="icono" aria-hidden="true">
                         <use href="#i-reloj"/>
                     </svg>
-
                 </div>
 
                 <p class="etiqueta">Hora</p>
-
                 <h3 id="hora">4:00 p. m.</h3>
 
             </article>
@@ -380,11 +359,9 @@
             <article class="detalle revelar">
 
                 <div class="circulo">
-
                     <svg class="icono" aria-hidden="true">
                         <use href="#i-lugar"/>
                     </svg>
-
                 </div>
 
                 <p class="etiqueta">Lugar</p>
@@ -398,7 +375,6 @@
                 </p>
 
             </article>
-
         </section>
 
         <!-- CUENTA REGRESIVA -->
@@ -442,40 +418,41 @@
                 </div>
 
             </div>
-
         </section>
 
         <!-- DESPEDIDA -->
 
         <footer class="despedida revelar">
 
-            <div class="separador" aria-hidden="true">
-                ✦
-            </div>
+            <div class="separador" aria-hidden="true">✦</div>
 
             <h2 class="dorado caligrafia">
-                ¡Te esperamos!
+                ¡Los esperamos!
             </h2>
 
             <p>
-                Tu presencia hará que este momento
-                sea aún más especial.
+                Porque ningún logro es tan especial
+                como aquel que podemos compartir
+                con las personas que más queremos.
             </p>
 
             <p class="frase">
-                Con cariño,
+                Con cariño y gratitud,
             </p>
 
             <h3 class="institucion dorado">
                 Promoción <span data-anio>2026</span>
             </h3>
 
-            <p class="etiqueta" data-grado>
-                6.º «C»
+            <p class="etiqueta" data-grado>6.º «C»</p>
+
+            <p class="firma-institucional">
+                María Parado de Bellido
             </p>
 
-        </footer>
+            <div class="separador" aria-hidden="true">✦</div>
 
+        </footer>
     </main>
 
     <!-- REPRODUCTOR DE MÚSICA -->
@@ -487,25 +464,18 @@
         <p id="estado-musica"
            class="estado-musica"
            role="status"
-           hidden>
-        </p>
+           hidden></p>
 
         <button id="control-musica"
                 class="control-musica"
                 type="button"
                 aria-label="Activar música">
 
-            <svg class="icono-musica"
-                 aria-hidden="true">
-
-                <use id="simbolo-musica"
-                     href="#i-musica"/>
-
+            <svg class="icono-musica" aria-hidden="true">
+                <use id="simbolo-musica" href="#i-musica"/>
             </svg>
 
-            <span id="texto-musica">
-                Activar música
-            </span>
+            <span id="texto-musica">Activar música</span>
 
             <span class="ondas" aria-hidden="true">
                 <i></i>
@@ -515,10 +485,9 @@
             </span>
 
         </button>
-
     </div>
 
-    <!-- BOTÓN VOLVER ARRIBA -->
+    <!-- VOLVER ARRIBA -->
 
     <button id="volver-arriba"
             class="volver-arriba"

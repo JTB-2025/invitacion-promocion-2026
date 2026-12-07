@@ -9,20 +9,11 @@
     --champagne: #F5D780;
     --marfil: #F9F5E9;
     --suave: #D1C8B6;
-
     --serif: Georgia, "Times New Roman", serif;
 
     --fondo:
-        radial-gradient(
-            ellipse at 50% 0%,
-            #302619 0%,
-            transparent 55%
-        ),
-        radial-gradient(
-            ellipse at 100% 100%,
-            #A6192614,
-            transparent 50%
-        ),
+        radial-gradient(ellipse at 50% 0%, #302619 0%, transparent 55%),
+        radial-gradient(ellipse at 100% 100%, #A6192614, transparent 50%),
         url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='580' height='760' viewBox='0 0 580 760'%3E%3Cg fill='none' stroke='%23b29a66' stroke-width='1' opacity='.24'%3E%3Cpath d='M-20 0L54 42 83 119 162 156 141 210 235 291 204 363 283 428 274 510 370 580 351 639 461 760M83 119L158 92 212 17M162 156L235 147 305 200 414 141 580 188M580 0L489 65 414 141 440 245 377 335 428 418 389 489 370 580 580 720M0 484L87 444 204 363M0 702L95 640 160 651 274 510M283 428L389 489 505 452 580 480'/%3E%3C/g%3E%3C/svg%3E");
 }
 
@@ -82,7 +73,7 @@ button:disabled {
 }
 
 /* ==========================================
-   03. TIPOGRAFÍA Y TEXTOS DORADOS
+   03. TIPOGRAFÍA
 ========================================== */
 
 .etiqueta {
@@ -108,7 +99,6 @@ button:disabled {
 }
 
 @supports ((background-clip: text) or (-webkit-background-clip: text)) {
-
     .dorado {
         background: linear-gradient(
             115deg,
@@ -120,14 +110,11 @@ button:disabled {
         );
 
         background-size: 220% 100%;
-
         background-clip: text;
         -webkit-background-clip: text;
         -webkit-text-fill-color: transparent;
-
         animation: brillo 8s linear infinite;
     }
-
 }
 
 .grado {
@@ -161,7 +148,6 @@ button:disabled {
     align-items: center;
     justify-content: center;
     gap: 15px;
-
     color: var(--dorado);
     margin: 28px auto;
 }
@@ -171,12 +157,7 @@ button:disabled {
     content: "";
     width: min(100px, 25%);
     height: 1px;
-
-    background: linear-gradient(
-        90deg,
-        transparent,
-        var(--dorado)
-    );
+    background: linear-gradient(90deg, transparent, var(--dorado));
 }
 
 .separador::after {
@@ -191,9 +172,7 @@ button:disabled {
     position: fixed;
     inset: 0;
     z-index: 20;
-
     display: grid;
-
     overflow-y: auto;
     overscroll-behavior: contain;
 
@@ -242,16 +221,12 @@ button:disabled {
 .escena {
     position: relative;
     display: block;
-
     width: min(100%, 340px);
     aspect-ratio: 1.2;
-
     margin: 12px auto 16px;
     padding: 0;
-
     border: 0;
     background: transparent;
-
     overflow: visible;
     touch-action: manipulation;
 }
@@ -259,12 +234,9 @@ button:disabled {
 .sobre {
     position: absolute;
     inset: auto 0 0;
-
     height: 58%;
-
     isolation: isolate;
     display: block;
-
     filter: drop-shadow(0 12px 12px #0008);
 }
 
@@ -276,19 +248,14 @@ button:disabled {
 .sobre-fondo {
     inset: 0;
     z-index: 1;
-
     border: 1px solid #B79750;
     border-radius: 5px;
-
     background: #262016;
 }
-
-/* Solapa posterior */
 
 .solapa-abierta {
     inset: auto 0 100%;
     height: 63%;
-
     z-index: 0;
 
     clip-path: polygon(50% 0, 100% 100%, 0 100%);
@@ -312,18 +279,14 @@ button:disabled {
 .carta {
     top: 7%;
     left: 8%;
-
     width: 84%;
     height: 86%;
-
     z-index: 2;
 
     display: flex !important;
     flex-direction: column;
-
     justify-content: center;
     align-items: center;
-
     gap: 2px;
 
     border: 2px solid #B58C47;
@@ -336,9 +299,7 @@ button:disabled {
     );
 
     color: #493515;
-
     box-shadow: 0 3px 12px #0005;
-
     transform: translateY(0);
 }
 
@@ -363,7 +324,6 @@ button:disabled {
 .sobre-frente {
     inset: 0;
     z-index: 3;
-
     border-radius: 5px;
 
     clip-path: polygon(
@@ -401,7 +361,6 @@ button:disabled {
 
 .solapa-cerrada {
     inset: 0 0 auto;
-
     height: 64%;
     z-index: 4;
 
@@ -424,9 +383,7 @@ button:disabled {
 .sello {
     top: 62%;
     left: 50%;
-
     z-index: 5;
-
     width: 21%;
     aspect-ratio: 1;
 
@@ -434,7 +391,6 @@ button:disabled {
     place-items: center;
 
     transform: translate(-50%, -50%);
-
     border: 2px solid #F5D780;
     border-radius: 50%;
 
@@ -446,7 +402,6 @@ button:disabled {
     );
 
     color: #49310D;
-
     font: 400 clamp(0.75rem, 3.8vw, 1.05rem) var(--serif);
 
     box-shadow:
@@ -465,21 +420,11 @@ button:disabled {
 }
 
 .sobre.abriendo .solapa-cerrada {
-    animation:
-        cerrar-perspectiva
-        0.42s
-        0.12s
-        ease-in
-        both;
+    animation: cerrar-perspectiva 0.42s 0.12s ease-in both;
 }
 
 .sobre.abriendo .solapa-abierta {
-    animation:
-        abrir-perspectiva
-        0.42s
-        0.54s
-        ease-out
-        both;
+    animation: abrir-perspectiva 0.42s 0.54s ease-out both;
 }
 
 .sobre.abriendo .carta {
@@ -502,7 +447,6 @@ button:disabled {
 
     width: min(100%, 300px);
     min-height: 54px;
-
     padding: 12px 18px;
 
     border: 1px solid var(--champagne);
@@ -517,31 +461,18 @@ button:disabled {
 
     color: #151008;
     font-weight: 700;
-
     box-shadow: 0 5px 25px #D4AF3730;
-
     transition: transform 0.2s ease;
 }
 
 .boton-dorado::before {
     content: "";
-
     position: absolute;
     inset: 0 auto 0 -70%;
-
     width: 55%;
-
-    background: linear-gradient(
-        90deg,
-        transparent,
-        #FFF8,
-        transparent
-    );
-
+    background: linear-gradient(90deg, transparent, #FFF8, transparent);
     transform: skewX(-20deg);
-
     animation: reflejo 4s ease infinite;
-
     z-index: -1;
 }
 
@@ -560,9 +491,7 @@ button:disabled {
 .invitacion {
     position: relative;
     isolation: isolate;
-
     width: min(calc(100% - 24px), 720px);
-
     margin: 28px auto 90px;
 
     padding:
@@ -588,9 +517,7 @@ button:disabled {
 .marco {
     position: absolute;
     inset: 8px;
-
     border: 1px solid #D4AF3738;
-
     pointer-events: none;
     z-index: -1;
 }
@@ -598,19 +525,15 @@ button:disabled {
 .marco::before,
 .marco::after {
     content: "";
-
     position: absolute;
-
     width: 44px;
     height: 44px;
-
     border: solid var(--dorado);
 }
 
 .marco::before {
     top: 0;
     left: 0;
-
     border-width: 2px 0 0 2px;
     border-top-left-radius: 16px;
 }
@@ -618,46 +541,97 @@ button:disabled {
 .marco::after {
     bottom: 0;
     right: 0;
-
     border-width: 0 2px 2px 0;
     border-bottom-right-radius: 16px;
 }
 
 /* ==========================================
-   13. ENCABEZADO INSTITUCIONAL
+   13. ESCUDO INSTITUCIONAL ANIMADO
 ========================================== */
+
+.contenedor-logo {
+    position: relative;
+    isolation: isolate;
+    display: grid;
+    place-items: center;
+
+    width: min(100%, 210px);
+    min-height: 170px;
+
+    margin: 0 auto 32px;
+    padding: 12px 20px;
+}
+
+.logo-institucional {
+    position: relative;
+    z-index: 2;
+
+    display: block;
+    width: clamp(85px, 24vw, 128px);
+    max-width: 100%;
+    height: auto;
+
+    object-fit: contain;
+
+    filter:
+        drop-shadow(0 8px 14px #0009)
+        drop-shadow(0 0 12px #D4AF3740);
+
+    animation: flotar 5s ease-in-out infinite;
+}
+
+.halo-logo {
+    position: absolute;
+    inset: -12px;
+    z-index: 0;
+
+    border-radius: 50%;
+
+    background: radial-gradient(
+        ellipse at center,
+        #D4AF3733 0%,
+        #D4AF3715 35%,
+        transparent 70%
+    );
+
+    animation: resplandor-logo 5s ease-in-out infinite;
+    pointer-events: none;
+}
+
+.destello-logo {
+    position: absolute;
+    z-index: 1;
+    color: var(--champagne);
+    text-shadow: 0 0 14px var(--dorado);
+    pointer-events: none;
+    animation: destello-logo 3s ease-in-out infinite;
+}
+
+.destello-logo-1 {
+    top: 24%;
+    left: 3%;
+    font-size: 1.4rem;
+}
+
+.destello-logo-2 {
+    top: 66%;
+    right: 3%;
+    font-size: 1rem;
+    animation-delay: -1.5s;
+}
 
 .institucion {
     font: 400 clamp(1.4rem, 5vw, 2.2rem)/1.25 var(--serif);
     margin: 12px 0;
 }
 
-.birrete {
-    display: block;
-
-    width: 100px;
-    height: 80px;
-
-    margin: 26px auto 0;
-
-    fill: none;
-    stroke: var(--dorado);
-
-    stroke-width: 1.6;
-    stroke-linejoin: round;
-    stroke-linecap: round;
-
-    animation: flotar 4s ease-in-out infinite;
-}
-
 /* ==========================================
-   14. NUEVA FOTOGRAFÍA DE LA PROMOCIÓN
+   14. FOTOGRAFÍA DE LA PROMOCIÓN
 ========================================== */
 
 .seccion-fotografia {
     width: 100%;
     max-width: 560px;
-
     margin: 36px auto 24px;
 }
 
@@ -671,14 +645,10 @@ button:disabled {
     width: 100%;
 }
 
-/* Marco principal de la fotografía */
-
 .marco-fotografia {
     position: relative;
     isolation: isolate;
-
     width: 100%;
-
     padding: 8px;
 
     border: 1px solid #D4AF37;
@@ -696,75 +666,49 @@ button:disabled {
         0 0 25px #D4AF3715;
 }
 
-/* Segundo borde dorado */
-
 .marco-fotografia::before {
     content: "";
-
     position: absolute;
     inset: 3px;
-
     border: 1px solid #D4AF3755;
-
     pointer-events: none;
-
     z-index: 2;
 }
 
-/* Resplandor suave alrededor del marco */
-
 .marco-fotografia::after {
     content: "";
-
     position: absolute;
     inset: -1px;
-
     border: 1px solid #F5D780;
     border-radius: 3px;
-
     box-shadow: 0 0 25px #D4AF3740;
-
     opacity: 0.25;
-
     pointer-events: none;
-
     animation: resplandor-foto 5s ease-in-out infinite;
 }
 
-/* Fotografía completa, sin recortes */
-
 .foto-promocion {
     display: block;
-
     width: 100%;
     height: auto;
-
     object-fit: contain;
-
     background: #111111;
 }
 
-/* Esquinas decorativas doradas */
-
 .esquina-foto {
     position: absolute;
-
     width: clamp(18px, 6vw, 36px);
     height: clamp(18px, 6vw, 36px);
-
     z-index: 3;
-
     border-color: var(--champagne);
     border-style: solid;
     border-width: 0;
-
     pointer-events: none;
 }
 
 .esquina-foto-1 {
     top: -3px;
     left: -3px;
-
     border-top-width: 3px;
     border-left-width: 3px;
 }
@@ -772,7 +716,6 @@ button:disabled {
 .esquina-foto-2 {
     top: -3px;
     right: -3px;
-
     border-top-width: 3px;
     border-right-width: 3px;
 }
@@ -780,7 +723,6 @@ button:disabled {
 .esquina-foto-3 {
     bottom: -3px;
     left: -3px;
-
     border-bottom-width: 3px;
     border-left-width: 3px;
 }
@@ -788,12 +730,9 @@ button:disabled {
 .esquina-foto-4 {
     bottom: -3px;
     right: -3px;
-
     border-bottom-width: 3px;
     border-right-width: 3px;
 }
-
-/* Texto inferior de la fotografía */
 
 .pie-fotografia {
     margin: 24px auto 0;
@@ -806,25 +745,69 @@ button:disabled {
 
 .pie-fotografia p {
     max-width: 390px;
-
     margin: 10px auto 0;
-
     color: var(--suave);
-
     font: italic 1rem/1.7 var(--serif);
 }
 
 /* ==========================================
-   15. MENSAJE
+   15. MENSAJE PARA FAMILIARES Y AMIGOS
 ========================================== */
 
 .mensaje {
     max-width: 470px;
-
     margin: 30px auto 42px;
-
     color: var(--suave);
     line-height: 1.85;
+}
+
+.mensaje > p:not(.etiqueta) {
+    margin: 20px 0;
+}
+
+.mensaje .caligrafia {
+    font-size: clamp(1.6rem, 6vw, 2.35rem);
+    margin-bottom: 24px;
+}
+
+/* Dedicatoria especial */
+
+.dedicatoria {
+    position: relative;
+    margin: 34px auto 0;
+    padding: 24px 22px 20px;
+
+    border-top: 1px solid #D4AF3766;
+    border-bottom: 1px solid #D4AF3766;
+
+    background: linear-gradient(
+        135deg,
+        #D4AF370A,
+        transparent,
+        #D4AF370A
+    );
+
+    color: var(--champagne);
+}
+
+.comilla {
+    display: block;
+    height: 50px;
+    font: 400 5.2rem/1 var(--serif);
+    color: var(--dorado);
+    opacity: 0.75;
+}
+
+.dedicatoria p {
+    margin: 6px 0 14px;
+    font: italic 400 clamp(1.08rem, 4vw, 1.4rem)/1.75 var(--serif);
+}
+
+.adorno-dedicatoria {
+    display: block;
+    font-size: 1rem;
+    color: var(--dorado);
+    animation: destello-logo 4s ease-in-out infinite;
 }
 
 /* ==========================================
@@ -842,19 +825,15 @@ button:disabled {
 .detalle h3 {
     max-width: 420px;
     margin: 12px auto;
-
     font: 400 clamp(1.55rem, 6vw, 2.2rem)/1.3 var(--serif);
 }
 
 .circulo {
     display: grid;
     place-items: center;
-
     width: 68px;
     height: 68px;
-
     margin: 0 auto 14px;
-
     border: 1px solid #D4AF3755;
     border-radius: 50%;
 
@@ -868,10 +847,8 @@ button:disabled {
 .icono {
     width: 40px;
     height: 40px;
-
     fill: none;
     stroke: var(--champagne);
-
     stroke-width: 1.5;
     stroke-linecap: round;
     stroke-linejoin: round;
@@ -879,7 +856,6 @@ button:disabled {
 
 .numero-fecha {
     display: block;
-
     font: 400 clamp(4.4rem, 18vw, 7rem)/1 var(--serif);
 }
 
@@ -893,45 +869,31 @@ button:disabled {
 
 .contador {
     display: grid;
-
     grid-template-columns: repeat(4, minmax(0, 1fr));
-
     gap: 8px;
     margin: 26px auto;
 }
 
 .contador > div {
     min-width: 0;
-
     padding: 16px 3px;
-
     border: 1px solid #D4AF3745;
     border-radius: 5px;
-
-    background: linear-gradient(
-        145deg,
-        #211B12,
-        #111111
-    );
+    background: linear-gradient(145deg, #211B12, #111111);
 }
 
 .contador strong {
     display: block;
-
     font: 400 clamp(1.35rem, 5.5vw, 2.6rem)/1.2 var(--serif);
-
     color: var(--champagne);
     font-variant-numeric: tabular-nums;
 }
 
 .contador span {
     display: block;
-
     margin-top: 8px;
-
     color: var(--suave);
     font-size: clamp(0.5rem, 2.4vw, 0.7rem);
-
     text-transform: uppercase;
 }
 
@@ -941,12 +903,21 @@ button:disabled {
 
 .despedida {
     padding: 12px 0;
-
     color: var(--suave);
 }
 
 .despedida .caligrafia {
     font-size: clamp(2rem, 8vw, 3.25rem);
+}
+
+.despedida > p:not(.etiqueta) {
+    max-width: 430px;
+    margin: 18px auto;
+}
+
+.firma-institucional {
+    font: italic 1rem/1.5 var(--serif);
+    color: var(--champagne);
 }
 
 /* ==========================================
@@ -955,20 +926,14 @@ button:disabled {
 
 .panel-musica {
     position: fixed;
-
     left: max(14px, env(safe-area-inset-left));
-
-    bottom: calc(
-        14px + env(safe-area-inset-bottom, 0px)
-    );
-
+    bottom: calc(14px + env(safe-area-inset-bottom, 0px));
     z-index: 12;
 
     max-width: calc(100% - 82px);
 
     display: flex;
     flex-direction: column;
-
     align-items: flex-start;
     gap: 8px;
 
@@ -977,27 +942,19 @@ button:disabled {
 
 .control-musica {
     display: inline-flex;
-
     align-items: center;
     justify-content: center;
-
     gap: 10px;
 
     min-height: 46px;
-
     padding: 10px 16px;
 
     border: 1px solid var(--dorado);
     border-radius: 30px;
 
-    background: linear-gradient(
-        145deg,
-        #241D11,
-        #0D0D0D
-    );
+    background: linear-gradient(145deg, #241D11, #0D0D0D);
 
     color: var(--champagne);
-
     font-size: 12px;
     font-weight: 600;
 
@@ -1024,30 +981,23 @@ button:disabled {
 
 .icono-musica {
     flex-shrink: 0;
-
     width: 21px;
     height: 21px;
-
     fill: none;
     stroke: currentColor;
     stroke-width: 1.7;
-
     stroke-linecap: round;
     stroke-linejoin: round;
 }
 
 .estado-musica {
     max-width: 230px;
-
     margin: 0;
     padding: 10px 12px;
-
     border: 1px solid #D4AF3755;
     border-radius: 8px;
-
     background: #16130E;
     color: var(--marfil);
-
     font-size: 11px;
     line-height: 1.5;
     text-align: left;
@@ -1059,30 +1009,21 @@ button:disabled {
 
 .ondas {
     display: flex;
-
     align-items: center;
     justify-content: center;
-
     gap: 3px;
-
     width: 22px;
     height: 22px;
-
     flex-shrink: 0;
-
     opacity: 0.35;
 }
 
 .ondas i {
     display: block;
-
     width: 3px;
     height: 13px;
-
     border-radius: 4px;
-
     background: var(--champagne);
-
     transform: scaleY(0.35);
     transform-origin: center;
 }
@@ -1113,14 +1054,9 @@ button:disabled {
 
 .volver-arriba {
     position: fixed;
-
     z-index: 12;
-
     right: max(14px, env(safe-area-inset-right));
-
-    bottom: calc(
-        14px + env(safe-area-inset-bottom, 0px)
-    );
+    bottom: calc(14px + env(safe-area-inset-bottom, 0px));
 
     width: 46px;
     height: 46px;
@@ -1130,7 +1066,6 @@ button:disabled {
 
     color: var(--champagne);
     background: #15130FF5;
-
     font-size: 1.4rem;
 
     box-shadow: 0 4px 18px #0007;
@@ -1143,26 +1078,19 @@ button:disabled {
 #particulas {
     position: fixed;
     inset: 0;
-
     z-index: 25;
-
     overflow: hidden;
     pointer-events: none;
 }
 
 .particula {
     position: absolute;
-
     left: var(--x);
     bottom: -10px;
-
     width: var(--tam);
     height: var(--tam);
-
     border-radius: 50%;
-
     background: var(--champagne);
-
     box-shadow: 0 0 6px var(--dorado);
 
     animation:
@@ -1177,24 +1105,19 @@ button:disabled {
 
 .destello {
     position: absolute;
-
     left: var(--x);
     top: var(--y);
-
     width: 4px;
     height: 4px;
-
     border-radius: 50%;
-
     background: var(--champagne);
-
     box-shadow: 0 0 8px var(--dorado);
 
     animation: estallar 0.8s ease-out both;
 }
 
 /* ==========================================
-   23. ANIMACIONES AL DESPLAZARSE
+   23. APARICIÓN AL DESPLAZARSE
 ========================================== */
 
 .animaciones .revelar:not(.visible) {
@@ -1208,12 +1131,14 @@ button:disabled {
         transform 0.65s ease;
 }
 
-/* Pausar efectos mientras la pestaña
-   permanece en segundo plano. */
+/* Pausar animaciones en segundo plano */
 
 html.pausada .particula,
 html.pausada .dorado,
-html.pausada .birrete,
+html.pausada .logo-institucional,
+html.pausada .halo-logo,
+html.pausada .destello-logo,
+html.pausada .adorno-dedicatoria,
 html.pausada .sello:not(.sobre.abriendo .sello),
 html.pausada .boton-dorado::before,
 html.pausada .ondas i,
@@ -1222,7 +1147,7 @@ html.pausada .marco-fotografia::after {
 }
 
 /* ==========================================
-   24. KEYFRAMES
+   24. ANIMACIONES KEYFRAMES
 ========================================== */
 
 @keyframes brillo {
@@ -1260,9 +1185,7 @@ html.pausada .marco-fotografia::after {
 @keyframes retirar-sello {
     to {
         opacity: 0;
-        transform:
-            translate(-50%, -50%)
-            scale(1.3);
+        transform: translate(-50%, -50%) scale(1.3);
     }
 }
 
@@ -1300,6 +1223,30 @@ html.pausada .marco-fotografia::after {
     }
 }
 
+@keyframes resplandor-logo {
+    0%, 100% {
+        opacity: 0.55;
+        transform: scale(0.95);
+    }
+
+    50% {
+        opacity: 1;
+        transform: scale(1.08);
+    }
+}
+
+@keyframes destello-logo {
+    0%, 100% {
+        opacity: 0.35;
+        transform: scale(0.85);
+    }
+
+    50% {
+        opacity: 1;
+        transform: scale(1.15);
+    }
+}
+
 @keyframes particula {
     0% {
         opacity: 0;
@@ -1312,19 +1259,13 @@ html.pausada .marco-fotografia::after {
 
     100% {
         opacity: 0;
-
-        transform: translate3d(
-            var(--dx),
-            -115vh,
-            0
-        );
+        transform: translate3d(var(--dx), -115vh, 0);
     }
 }
 
 @keyframes estallar {
     to {
         opacity: 0;
-
         transform:
             translate3d(var(--dx), var(--dy), 0)
             scale(0.2);
@@ -1341,8 +1282,6 @@ html.pausada .marco-fotografia::after {
     }
 }
 
-/* NUEVO RESPLANDOR DE LA FOTOGRAFÍA */
-
 @keyframes resplandor-foto {
     0%, 100% {
         opacity: 0.25;
@@ -1354,7 +1293,7 @@ html.pausada .marco-fotografia::after {
 }
 
 /* ==========================================
-   25. RESPONSIVE PARA CELULARES
+   25. DISEÑO RESPONSIVO
 ========================================== */
 
 @media (max-width: 480px) {
@@ -1390,6 +1329,19 @@ html.pausada .marco-fotografia::after {
         inset: 5px;
     }
 
+    /* Escudo adaptable */
+
+    .contenedor-logo {
+        width: min(100%, 165px);
+        min-height: 140px;
+        margin-bottom: 22px;
+        padding: 8px 16px;
+    }
+
+    .logo-institucional {
+        width: clamp(85px, 25vw, 110px);
+    }
+
     /* Fotografía adaptable */
 
     .seccion-fotografia {
@@ -1410,6 +1362,16 @@ html.pausada .marco-fotografia::after {
 
     .pie-fotografia p {
         font-size: 0.9rem;
+    }
+
+    /* Dedicatoria adaptable */
+
+    .mensaje {
+        font-size: 0.95rem;
+    }
+
+    .dedicatoria {
+        padding: 20px 12px 16px;
     }
 
     /* Reproductor musical */
@@ -1452,6 +1414,10 @@ html.pausada .marco-fotografia::after {
 
     .marco-fotografia {
         padding: 5px;
+    }
+
+    .dedicatoria {
+        padding-inline: 10px;
     }
 }
 
