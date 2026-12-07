@@ -4,6 +4,7 @@
 // ==========================================
 
 const evento = {
+
     promocion: "2026",
 
     grado: "6.º «C»",
@@ -19,6 +20,7 @@ const evento = {
     direccion: "Cerro de Pasco",
 
     zonaHoraria: "America/Lima"
+
 };
 
 
@@ -28,13 +30,10 @@ const evento = {
 
 const configuracionMusica = {
 
-    // Volumen entre 0 y 1.
     volumen: 0.35,
 
-    // Repetir la canción automáticamente.
     repetir: true,
 
-    // Reproducir al abrir la invitación.
     reproducirAlAbrir: true
 
 };
@@ -58,7 +57,7 @@ const tocarSobre = $("tocar-sobre");
 const arriba = $("volver-arriba");
 const particulas = $("particulas");
 
-// Elementos de música.
+// Elementos del reproductor musical.
 
 const musica = $("musica-fondo");
 const panelMusica = $("panel-musica");
@@ -82,7 +81,7 @@ const movil = matchMedia(
 // 04. FECHA Y ESTADOS DE LA APLICACIÓN
 // ==========================================
 
-// Zona horaria de Perú: UTC-05:00.
+// Zona horaria correspondiente a Perú.
 
 const fechaEvento = new Date(
     `${evento.fecha}T${evento.hora}:00-05:00`
@@ -126,7 +125,8 @@ function cargarDatos() {
     document.title =
         `Invitación | Promoción ${evento.promocion} — ${evento.grado}`;
 
-    // Validar la fecha.
+
+    // Validar fecha.
 
     if (!fechaValida) {
 
@@ -144,14 +144,19 @@ function cargarDatos() {
 
     }
 
-    // Formatear la fecha según la zona horaria de Perú.
+
+    // Formatear fecha y hora.
 
     const formato = opciones =>
 
         new Intl.DateTimeFormat("es-PE", {
+
             timeZone: evento.zonaHoraria,
+
             ...opciones
+
         }).format(fechaEvento);
+
 
     $("dia-semana").textContent = formato({
         weekday: "long"
@@ -184,16 +189,17 @@ function cargarDatos() {
 
 
 // ==========================================
-// 06. CONFIGURAR REPRODUCTOR DE MÚSICA
+// 06. CONFIGURAR REPRODUCTOR MUSICAL
 // ==========================================
 
 function configurarMusica() {
 
-    // Limitar el volumen al rango permitido.
-
     musica.volume = Math.max(
+
         0,
+
         Math.min(1, configuracionMusica.volumen)
+
     );
 
     musica.loop = configuracionMusica.repetir;
@@ -216,8 +222,11 @@ function actualizarControlMusica() {
         !musica.error;
 
     controlMusica.classList.toggle(
+
         "reproduciendo",
+
         reproduciendo
+
     );
 
     if (reproduciendo) {
@@ -284,8 +293,7 @@ async function reproducirMusica() {
 
     try {
 
-        // Si ocurrió un error anterior,
-        // intentar cargar nuevamente el archivo.
+        // Recargar audio si existió un error anterior.
 
         if (musica.error) {
 
@@ -293,17 +301,13 @@ async function reproducirMusica() {
 
         }
 
-        // Iniciar la reproducción directamente
-        // desde la interacción del usuario.
-
         await musica.play();
 
         actualizarControlMusica();
 
     } catch (error) {
 
-        // No mostrar un error si el usuario
-        // ha pausado voluntariamente la música.
+        // Evitar avisos si el usuario pausó el audio.
 
         if (error.name === "AbortError") {
 
@@ -313,18 +317,20 @@ async function reproducirMusica() {
 
         }
 
-        // El navegador puede bloquear la reproducción.
-
         if (error.name === "NotAllowedError") {
 
             mostrarMensajeMusica(
+
                 "Toca el botón para activar la música."
+
             );
 
         } else {
 
             mostrarMensajeMusica(
+
                 "No se pudo cargar la música de fondo."
+
             );
 
         }
@@ -332,8 +338,11 @@ async function reproducirMusica() {
         actualizarControlMusica();
 
         console.warn(
+
             "No se pudo reproducir la música:",
+
             error
+
         );
 
     }
@@ -347,7 +356,15 @@ async function reproducirMusica() {
 
 controlMusica.addEventListener("click", () => {
 
-    if (musica.paused || musica.ended || musica.error) {
+    if (
+
+        musica.paused ||
+
+        musica.ended ||
+
+        musica.error
+
+    ) {
 
         reproducirMusica();
 
@@ -397,7 +414,9 @@ musica.addEventListener("ended", () => {
 musica.addEventListener("error", () => {
 
     mostrarMensajeMusica(
+
         "No se encontró o no se pudo abrir musica.mp3."
+
     );
 
     actualizarControlMusica();
@@ -452,8 +471,11 @@ function esperarAnimacion(el, nombre, limite) {
         function alTerminar(e) {
 
             if (
+
                 e.target === el &&
+
                 e.animationName === nombre
+
             ) {
 
                 terminar();
@@ -502,11 +524,14 @@ function esperarAnimacion(el, nombre, limite) {
             alReducir
         );
 
-        // Respaldo si la animación se interrumpe.
+        // Respaldo ante una animación interrumpida.
 
         timer = setTimeout(
+
             terminar,
+
             limite
+
         );
 
     });
@@ -531,8 +556,7 @@ function crearParticulas() {
     const fragmento =
         document.createDocumentFragment();
 
-    // Menos partículas para mejorar
-    // el rendimiento en celulares.
+    // Reducir las partículas en celulares.
 
     const cantidad = movil.matches ? 14 : 28;
 
@@ -543,28 +567,43 @@ function crearParticulas() {
         p.className = "particula";
 
         p.style.setProperty(
+
             "--x",
+
             `${Math.random() * 100}%`
+
         );
 
         p.style.setProperty(
+
             "--tam",
+
             `${1 + Math.random() * 2.5}px`
+
         );
 
         p.style.setProperty(
+
             "--dur",
+
             `${10 + Math.random() * 12}s`
+
         );
 
         p.style.setProperty(
+
             "--delay",
+
             `${-Math.random() * 20}s`
+
         );
 
         p.style.setProperty(
+
             "--dx",
+
             `${Math.random() * 70 - 35}px`
+
         );
 
         fragmento.append(p);
@@ -577,7 +616,7 @@ function crearParticulas() {
 
 
 // ==========================================
-// 14. DESTELLOS DORADOS
+// 14. DESTELLOS DE APERTURA
 // ==========================================
 
 function destellos() {
@@ -606,29 +645,45 @@ function destellos() {
         p.className = "destello";
 
         p.style.setProperty(
+
             "--x",
+
             `${r.left + r.width / 2}px`
+
         );
 
         p.style.setProperty(
+
             "--y",
+
             `${r.top + r.height / 2}px`
+
         );
 
         p.style.setProperty(
+
             "--dx",
+
             `${Math.cos(angulo) * distancia}px`
+
         );
 
         p.style.setProperty(
+
             "--dy",
+
             `${Math.sin(angulo) * distancia}px`
+
         );
 
         p.addEventListener(
+
             "animationend",
+
             () => p.remove(),
+
             { once: true }
+
         );
 
         fragmento.append(p);
@@ -641,8 +696,11 @@ function destellos() {
 
 
 // ==========================================
-// 15. ANIMACIONES DURANTE EL SCROLL
+// 15. APARICIÓN PROGRESIVA AL DESPLAZARSE
 // ==========================================
+
+// Este sistema también controla la aparición
+// de la nueva fotografía de la promoción.
 
 function iniciarRevelado() {
 
@@ -650,9 +708,6 @@ function iniciarRevelado() {
 
     const elementos =
         document.querySelectorAll(".revelar");
-
-    // Alternativa para navegadores antiguos
-    // o usuarios con movimiento reducido.
 
     if (
 
@@ -663,7 +718,9 @@ function iniciarRevelado() {
     ) {
 
         invitacion.classList.remove(
+
             "animaciones"
+
         );
 
         return;
@@ -681,11 +738,15 @@ function iniciarRevelado() {
                 if (entrada.isIntersecting) {
 
                     entrada.target.classList.add(
+
                         "visible"
+
                     );
 
                     observador.unobserve(
+
                         entrada.target
+
                     );
 
                 }
@@ -695,21 +756,30 @@ function iniciarRevelado() {
         },
 
         {
+
             threshold: 0
+
         }
 
     );
 
     elementos.forEach(el => {
 
+        // Mostrar los elementos que ya están
+        // dentro de la pantalla.
+
         if (
+
             el.getBoundingClientRect().top <
             window.innerHeight
+
         ) {
 
             el.classList.add("visible");
 
         }
+
+        // Animar las demás secciones al desplazarse.
 
         if (!el.classList.contains("visible")) {
 
@@ -723,12 +793,12 @@ function iniciarRevelado() {
 
 
 // ==========================================
-// 16. APERTURA DE LA INVITACIÓN CON MÚSICA
+// 16. APERTURA DEL SOBRE CON MÚSICA
 // ==========================================
 
 async function abrirInvitacion() {
 
-    // Impedir pulsaciones duplicadas.
+    // Impedir aperturas simultáneas.
 
     if (estado !== "cerrado") {
 
@@ -743,15 +813,12 @@ async function abrirInvitacion() {
     tocarSobre.disabled = true;
 
     $("estado-apertura").textContent =
+
         "Abriendo tu invitación…";
 
 
-    // FASE 1:
-    // Reproducir música desde el clic inicial.
-    //
-    // IMPORTANTE:
-    // No utilizar await aquí, para evitar
-    // que la música bloquee la apertura.
+    // Mantener el comportamiento de la versión 4.0:
+    // reproducir música al abrir la invitación.
 
     if (configuracionMusica.reproducirAlAbrir) {
 
@@ -762,7 +829,7 @@ async function abrirInvitacion() {
 
     try {
 
-        // FASE 2:
+        // FASE 1:
         // Abrir el sobre y elevar la tarjeta.
 
         if (!reducir.matches) {
@@ -786,7 +853,7 @@ async function abrirInvitacion() {
         }
 
 
-        // FASE 3:
+        // FASE 2:
         // Preparar la invitación principal.
 
         invitacion.hidden = false;
@@ -796,8 +863,8 @@ async function abrirInvitacion() {
         window.scrollTo(0, 0);
 
 
-        // FASE 4:
-        // Desvanecer la portada.
+        // FASE 3:
+        // Desvanecer suavemente la portada.
 
         if (!reducir.matches) {
 
@@ -819,8 +886,8 @@ async function abrirInvitacion() {
 
     } finally {
 
-        // FASE 5:
-        // Garantizar la apertura del contenido.
+        // FASE 4:
+        // Mostrar la invitación definitivamente.
 
         portada.hidden = true;
 
@@ -829,7 +896,9 @@ async function abrirInvitacion() {
         invitacion.inert = false;
 
         document.documentElement.classList.remove(
+
             "intro-activa"
+
         );
 
         estado = "abierto";
@@ -837,19 +906,21 @@ async function abrirInvitacion() {
         window.scrollTo(0, 0);
 
 
-        // FASE 6:
-        // Mostrar el control musical.
+        // FASE 5:
+        // Mostrar el reproductor musical.
 
         panelMusica.hidden = false;
 
         actualizarControlMusica();
 
 
-        // FASE 7:
-        // Activar las animaciones de la página.
+        // FASE 6:
+        // Activar animaciones de las secciones.
 
         invitacion.focus({
+
             preventScroll: true
+
         });
 
         iniciarRevelado();
@@ -862,7 +933,7 @@ async function abrirInvitacion() {
 
 
 // ==========================================
-// 17. CUENTA REGRESIVA
+// 17. CUENTA REGRESIVA EN TIEMPO REAL
 // ==========================================
 
 function actualizarCuenta() {
@@ -874,6 +945,7 @@ function actualizarCuenta() {
     }
 
     const diferencia =
+
         fechaEvento.getTime() - Date.now();
 
     const total = Math.max(
@@ -896,13 +968,15 @@ function actualizarCuenta() {
 
     };
 
-    // Actualizar solamente los números
-    // que realmente hayan cambiado.
+
+    // Actualizar únicamente valores modificados.
 
     Object.entries(unidades).forEach(
+
         ([id, valor]) => {
 
             const texto = String(valor)
+
                 .padStart(2, "0");
 
             if ($(id).textContent !== texto) {
@@ -912,16 +986,20 @@ function actualizarCuenta() {
             }
 
         }
+
     );
 
-    // Cuando llegue el día del evento.
+
+    // Cuando llegue la fecha del evento.
 
     if (diferencia <= 0) {
 
         $("titulo-cuenta").textContent =
+
             "¡Llegó nuestro gran día!";
 
         $("texto-cuenta").textContent =
+
             "Es momento de celebrar nuestra promoción.";
 
         return false;
@@ -1054,7 +1132,9 @@ reducir.addEventListener?.("change", () => {
 // ==========================================
 
 document.addEventListener(
+
     "visibilitychange",
+
     () => {
 
         document.documentElement.classList.toggle(
@@ -1078,6 +1158,7 @@ document.addEventListener(
         }
 
     }
+
 );
 
 
@@ -1095,7 +1176,7 @@ function iniciarAplicacion() {
 
     iniciarCuenta();
 
-    // Apertura desde el botón.
+    // Abrir mediante el botón.
 
     boton.addEventListener(
 
@@ -1105,7 +1186,7 @@ function iniciarAplicacion() {
 
     );
 
-    // Apertura tocando el sobre.
+    // Abrir tocando el sobre.
 
     tocarSobre.addEventListener(
 
@@ -1115,7 +1196,7 @@ function iniciarAplicacion() {
 
     );
 
-    // Estado inicial de la página.
+    // Estado inicial de la aplicación.
 
     invitacion.hidden = true;
 
@@ -1126,7 +1207,9 @@ function iniciarAplicacion() {
     arriba.hidden = true;
 
     document.documentElement.classList.add(
+
         "intro-activa"
+
     );
 
 }

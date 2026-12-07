@@ -1,6 +1,7 @@
 
 <!DOCTYPE html>
 <html lang="es">
+
 <head>
     <meta charset="UTF-8">
 
@@ -37,7 +38,6 @@
 
         <symbol id="i-calendario" viewBox="0 0 48 48">
             <rect x="6" y="10" width="36" height="32" rx="4"/>
-
             <path d="M15 5V15 M33 5V15 M6 20H42
                      M24 35C9 25 20 20 24 27
                      C28 20 39 25 24 35Z"/>
@@ -46,7 +46,6 @@
         <symbol id="i-reloj" viewBox="0 0 48 48">
             <circle cx="24" cy="24" r="20"/>
             <circle cx="24" cy="24" r="16"/>
-
             <path d="M24 12V24L32 28 M24 8V11
                      M40 24H37 M24 40V37 M8 24H11"/>
         </symbol>
@@ -54,7 +53,6 @@
         <symbol id="i-lugar" viewBox="0 0 48 48">
             <path d="M40 20C40 31 24 44 24 44
                      S8 31 8 20A16 16 0 1 1 40 20Z"/>
-
             <circle cx="24" cy="20" r="7"/>
         </symbol>
 
@@ -77,7 +75,9 @@
 
     </svg>
 
-    <!-- PORTADA INTERACTIVA -->
+    <!-- ======================================
+         PORTADA INTERACTIVA
+    ======================================= -->
 
     <section id="portada"
              class="portada"
@@ -127,6 +127,7 @@
                     </span>
 
                     <span class="sobre-frente"></span>
+
                     <span class="solapa-cerrada"></span>
 
                     <span id="sello" class="sello">
@@ -138,8 +139,7 @@
             </button>
 
             <p class="frase">
-                Los mejores momentos merecen
-                ser compartidos.
+                Los mejores momentos merecen ser compartidos.
             </p>
 
             <button id="abrir-invitacion"
@@ -162,7 +162,9 @@
 
     </section>
 
-    <!-- INVITACIÓN PRINCIPAL -->
+    <!-- ======================================
+         INVITACIÓN PRINCIPAL
+    ======================================= -->
 
     <main id="invitacion"
           class="invitacion"
@@ -170,7 +172,7 @@
 
         <div class="marco" aria-hidden="true"></div>
 
-        <!-- ENCABEZADO -->
+        <!-- ENCABEZADO INSTITUCIONAL -->
 
         <header class="revelar encabezado">
 
@@ -192,7 +194,9 @@
                 <use href="#i-birrete"/>
             </svg>
 
-            <div class="separador" aria-hidden="true">✦</div>
+            <div class="separador" aria-hidden="true">
+                ✦
+            </div>
 
             <p class="caligrafia">
                 Tenemos el honor de invitarte
@@ -218,27 +222,95 @@
 
         </header>
 
-        <!-- MENSAJE -->
+        <!-- ======================================
+             NUEVA FOTOGRAFÍA DE LA PROMOCIÓN
+        ======================================= -->
+
+        <section class="seccion-fotografia revelar"
+                 aria-label="Fotografía de la promoción">
+
+            <div class="separador" aria-hidden="true">
+                ✦
+            </div>
+
+            <p class="etiqueta">
+                Nuestra generación
+            </p>
+
+            <figure class="fotografia-promocion">
+
+                <div class="marco-fotografia">
+
+                    <!-- Esquinas decorativas -->
+
+                    <span class="esquina-foto esquina-foto-1"
+                          aria-hidden="true">
+                    </span>
+
+                    <span class="esquina-foto esquina-foto-2"
+                          aria-hidden="true">
+                    </span>
+
+                    <span class="esquina-foto esquina-foto-3"
+                          aria-hidden="true">
+                    </span>
+
+                    <span class="esquina-foto esquina-foto-4"
+                          aria-hidden="true">
+                    </span>
+
+                    <!-- Fotografía original -->
+
+                    <img src="promocion.webp"
+                         alt="Fotografía grupal de la Promoción 2026, sexto grado C, de la institución María Parado de Bellido."
+                         class="foto-promocion"
+                         width="1448"
+                         height="1086"
+                         loading="lazy"
+                         decoding="async">
+
+                </div>
+
+                <figcaption class="pie-fotografia">
+
+                    <span class="dorado">
+                        Promoción <span data-anio>2026</span>
+                    </span>
+
+                    <p>
+                        Una generación, una historia,
+                        un recuerdo para siempre.
+                    </p>
+
+                </figcaption>
+
+            </figure>
+
+        </section>
+
+        <!-- MENSAJE DE INVITACIÓN -->
 
         <section class="mensaje revelar">
 
-            <div class="separador" aria-hidden="true">❖</div>
+            <div class="separador" aria-hidden="true">
+                ❖
+            </div>
 
             <p>
-                Hoy culminamos una hermosa etapa llena
-                de aprendizajes, amistades y momentos
-                inolvidables.
+                Hoy culminamos una hermosa etapa llena de
+                aprendizajes, amistades y momentos inolvidables.
             </p>
 
             <p>
-                Queremos compartir contigo la alegría
-                de alcanzar una nueva meta y comenzar
-                una historia llena de sueños.
+                Queremos compartir contigo la alegría de alcanzar
+                una nueva meta y comenzar una historia llena de sueños.
             </p>
 
         </section>
 
-        <!-- DETALLES DEL EVENTO -->
+        <!-- ======================================
+             DETALLES DEL EVENTO
+        ======================================= -->
 
         <section class="informacion"
                  aria-labelledby="titulo-detalles">
@@ -266,7 +338,8 @@
                     Sábado
                 </p>
 
-                <strong id="dia" class="numero-fecha dorado">
+                <strong id="dia"
+                        class="numero-fecha dorado">
                     19
                 </strong>
 
@@ -376,7 +449,9 @@
 
         <footer class="despedida revelar">
 
-            <div class="separador" aria-hidden="true">✦</div>
+            <div class="separador" aria-hidden="true">
+                ✦
+            </div>
 
             <h2 class="dorado caligrafia">
                 ¡Te esperamos!
@@ -403,7 +478,7 @@
 
     </main>
 
-    <!-- CONTROL FLOTANTE DE MÚSICA -->
+    <!-- REPRODUCTOR DE MÚSICA -->
 
     <div id="panel-musica"
          class="panel-musica"
@@ -420,8 +495,12 @@
                 type="button"
                 aria-label="Activar música">
 
-            <svg class="icono-musica" aria-hidden="true">
-                <use id="simbolo-musica" href="#i-musica"/>
+            <svg class="icono-musica"
+                 aria-hidden="true">
+
+                <use id="simbolo-musica"
+                     href="#i-musica"/>
+
             </svg>
 
             <span id="texto-musica">
@@ -439,16 +518,14 @@
 
     </div>
 
-    <!-- BOTÓN PARA VOLVER ARRIBA -->
+    <!-- BOTÓN VOLVER ARRIBA -->
 
     <button id="volver-arriba"
             class="volver-arriba"
-            aria-label="Volver arriba"
             type="button"
+            aria-label="Volver arriba"
             hidden>
-
         ↑
-
     </button>
 
 </body>
